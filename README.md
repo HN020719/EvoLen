@@ -48,8 +48,9 @@ phyloP bedGraph
 
 **1. Evolutionary stratification.** Bins the genome into non-overlapping 100 bp windows,
 averages phyloP per bin, and assigns each bin to `conserved` / `neutral` / `accelerated`
-with a two-tailed z-score rule at p < 0.1 (z = 1.645). Adjacent same-category bins are
-merged into regions.
+with a two-tailed z-score rule at p < 0.1 (z = 1.645). The mean μ and standard deviation σ
+are computed per chromosome, so each chromosome's bins are assigned using that chromosome's
+own cutoffs (μ ± 1.645σ). Adjacent same-category bins are merged into regions.
 
 ```bash
 python tokenizer/process_bedgraph_all.py \
